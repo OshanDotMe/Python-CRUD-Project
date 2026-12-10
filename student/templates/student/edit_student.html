@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Students</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/output.css' %}">
+</head>
+
+<body class="bg-slate-100 min-h-screen">
+
+  <div class="w-full max-w-xl mx-auto px-6 py-10">
+    <h1 class="text-4xl font-bold text-slate-800 mb-2">Edit Students Data</h1>
+    <p class="text-slate-500 mb-6">Update students in here....</p>
+
+    <form method="POST" class="bg-white p-8 rounded-xl shadow-md">
+      {% csrf_token %}
+
+      <div class="mb-5">
+        <label class="block text-md font-semibold text-slate-800">Student Name:</label>
+        <input type="text" name="name" value="{{students.name}}" required
+          class="w-full border border-slate-500 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-slate-500">
+      </div>
+
+      <div class="mb-5">
+        <label class="block text-md font-semibold text-slate-800">Student Age:</label>
+        <input type="number" name="age" value="{{students.age}}" required
+          class="w-full border border-slate-500 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-slate-500">
+      </div>
+
+      <div class="mb-5">
+        <label class="block text-md font-semibold text-slate-800">Student Email:</label>
+        <input type="email" name="email" value="{{students.email}}" required
+          class="w-full border border-slate-500 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-slate-500">
+      </div>
+
+      <button type="submit" class="w-full bg-emerald-600 text-white px-4 py-2 rounded-full hover:bg-emerald-800 transition">Update</button>
+    </form>
+  </div>
+</body>
+
+</html>
